@@ -2,7 +2,7 @@
 
 A compact web browser for Windows x64. Rex pairs a native Rust interface with Chromium. It runs independently of other browsers and WebView2.
 
-**[Download Rex 0.16.0 for Windows](https://github.com/nothoov/Rex/releases/download/v0.16.0/RexSetup-0.16.0-Windows-x64.exe)** · [Release notes and checksums](https://github.com/nothoov/Rex/releases/latest) · [Report an issue](https://github.com/nothoov/Rex/issues)
+**[Download Rex 0.17.0 for Windows](https://github.com/nothoov/Rex/releases/download/v0.17.0/RexSetup-0.17.0-Windows-x64.exe)** · [Release notes and checksums](https://github.com/nothoov/Rex/releases/latest) · [Report an issue](https://github.com/nothoov/Rex/issues)
 
 ![Rex new tab with the T. rex wallpaper, search field and Shields totals](images/new-tab.png)
 
@@ -16,7 +16,13 @@ A compact web browser for Windows x64. Rex pairs a native Rust interface with Ch
 
 ![Rex settings with import, startup, default browser and backup options](images/settings.png)
 
+## Switch to an open tab
+
+Type part of the title or address, then choose **Switch to tab**. Rex focuses the existing document with your scroll position and edits intact. Only regular, loaded pages appear in these matches.
+
 ## Extensions
+
+Pin up to eight extension buttons. Use the puzzle menu to reach the rest when space is tight. Press **Ctrl+Shift+Y** and choose **Update all** to check eligible store extensions with Google. New access still needs review. Reopening an extension page returns to the existing tab.
 
 Install compatible Manifest V3 packages from a Chrome Web Store listing using **Extensions → Add to Rex**. Review the permissions and restart Rex. Under **Settings → Extensions**, you can choose an installed provider for new tabs, bookmarks or history. Private tabs keep the built-in pages.
 
@@ -29,7 +35,7 @@ If another browser opens your web links, Rex asks once at startup. **Set as defa
 ## Install or upgrade
 
 1. Close all Rex windows and tray players with **Ctrl+Q**. Back up important data before trying a preview.
-2. Run **RexSetup-0.16.0-Windows-x64.exe**. Choose **Typical** to install for your Windows account or **Custom** to select a folder, shortcuts and web link registration. You choose the default browser in Windows.
+2. Run **RexSetup-0.17.0-Windows-x64.exe**. Choose **Typical** to install for your Windows account or **Custom** to select a folder, shortcuts and web link registration. You choose the default browser in Windows.
 3. Allow about 1 GiB of free disk space. Setup uses Windows `tar.exe` and downloads about 174 MiB from [Anomaly CEF](https://github.com/anomalyco/cef-builds/releases/tag/158.0.7%2Bg8900448%2Bchromium-158.0.8127.108) when the matching engine is missing. It checks both the archive and engine against their expected SHA-256 values.
 
 Use a fresh install folder if you previously ran a portable copy. For repair, run Setup again in the installed folder. Uninstalling through Windows Installed apps leaves your Rex profile in place.
@@ -42,7 +48,7 @@ Filter updates contact EasyList. Extension installs and optional store updates c
 
 ## Preview limits
 
-Rex 0.16.0 ships with Chromium 158.0.8127.108 through CEF. The Windows installer and binaries have no Authenticode signature, so Windows may show an unknown publisher warning. The browser supports a subset of Manifest V3. Some extensions, account sign-ins and protected streaming services may be unavailable. No commercial DRM module is bundled. Keep a maintained fallback browser for sensitive accounts and services you depend on.
+Rex 0.17.0 ships with Chromium 158.0.8127.108 through CEF. The Windows installer and binaries have no Authenticode signature, so Windows may show an unknown publisher warning. The browser supports a subset of Manifest V3. Some extensions, account sign-ins and protected streaming services may be unavailable. No commercial DRM module is bundled. Keep a maintained fallback browser for sensitive accounts and services you depend on.
 
 This repository contains downloads and documentation. GitHub's automatic source archives contain the documentation and screenshots only. Third-party notices ship in `LICENSES` and `CREDITS.html` with the application.
 
