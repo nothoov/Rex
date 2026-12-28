@@ -2,11 +2,15 @@
 
 A compact Windows x64 browser with a native Rust interface and a bundled Chromium engine. Rex runs independently of other browsers and WebView2.
 
-**[Download Rex 0.23.2 for Windows x64](https://github.com/nothoov/Rex/releases/download/v0.23.2/RexSetup-0.23.2-Windows-x64.exe)** · [Release notes and checksums](https://github.com/nothoov/Rex/releases/tag/v0.23.2) · [Report an issue](https://github.com/nothoov/Rex/issues)
+**[Download Rex 0.23.3 for Windows x64](https://github.com/nothoov/Rex/releases/download/v0.23.3/RexSetup-0.23.3-Windows-x64.exe)** · [Release notes and checksums](https://github.com/nothoov/Rex/releases/tag/v0.23.3) · [Report an issue](https://github.com/nothoov/Rex/issues)
 
 ![Rex new tab with the T. rex wallpaper, search field and Shields totals](images/new-tab.png)
 
-## What's new since 0.19.1
+## Window resizing in 0.23.3
+
+Web pages now follow the window as you drag an edge or corner. This fixes the blank strips that could appear along the right and bottom edges until you released the mouse. Rex also clears the toolbar tooltip when resizing starts. The page stays open throughout the resize.
+
+## Other changes since 0.19.1
 
 - **Bring your bookmarks and history.** Open `rex://import` or choose **Import** on New Tab. Select a detected browser profile or point Rex to a backup. You can review what to bring over and skip duplicates.
 - **Fill a login with Ctrl+Shift+L.** Optional **Quick fill** fills a single matching saved account on an HTTPS page. When more than one account matches, Rex lets you choose. You still submit the form yourself.
@@ -19,16 +23,16 @@ A compact Windows x64 browser with a native Rust interface and a bundled Chromiu
 
 ### First installation
 
-1. [Download the Windows installer](https://github.com/nothoov/Rex/releases/download/v0.23.2/RexSetup-0.23.2-Windows-x64.exe) and run **RexSetup-0.23.2-Windows-x64.exe**. The ZIP and JSON assets on GitHub are for the updater.
+1. [Download the Windows installer](https://github.com/nothoov/Rex/releases/download/v0.23.3/RexSetup-0.23.3-Windows-x64.exe) and run **RexSetup-0.23.3-Windows-x64.exe**. The ZIP and JSON assets on GitHub are for the updater.
 2. Choose **Typical** to install for your Windows account or **Custom** to choose the folder, shortcuts and web link registration. Use a fresh folder if you previously ran a portable copy.
 3. Choose **Set as default** in Rex to open Windows Settings and confirm your choice. If you dismissed the prompt, open **Settings → Get started**.
 
 Allow about 1 GiB of free disk space. Setup uses Windows `tar.exe` and downloads about 174 MiB from [Anomaly CEF](https://github.com/anomalyco/cef-builds/releases/tag/158.0.7%2Bg8900448%2Bchromium-158.0.8127.108) when the matching engine is missing. It checks both the archive and engine against their expected SHA-256 values.
 
-Installer SHA-256 for 0.23.2
+Installer SHA-256 for 0.23.3
 
 ```text
-d68daebd282e90fe703053f2b61927173b6ab371b6f491a3300903b69745b839
+ce1fa7b4a2aa386c040e3f5f149015f165cb09257af72881f875bce36246d06e
 ```
 
 ### Existing installations
@@ -88,7 +92,7 @@ For an action that needs the current site, choose **Open with toolbar** on a reg
 
 ## Privacy and preview limits
 
-Rex 0.23.2 uses Chromium 158.0.8127.108 through CEF. The Windows installer and executables lack Authenticode signatures, so Windows may show an unknown publisher warning. Browser updates use a separate publisher signature.
+Rex 0.23.3 uses Chromium 158.0.8127.108 through CEF. The Windows installer and executables lack Authenticode signatures, so Windows may show an unknown publisher warning. Browser updates use a separate publisher signature.
 
 Rex supports a subset of Manifest V3. Some extensions and sign-ins may be unavailable. No commercial DRM module is bundled. Check **Settings → About Rex → Playback formats and DRM** for local capabilities. Keep a maintained fallback browser for sensitive accounts and services you depend on.
 
