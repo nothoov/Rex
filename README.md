@@ -2,48 +2,58 @@
 
 A compact Windows x64 browser with a native Rust interface and a bundled Chromium engine. Rex runs independently of other browsers and WebView2.
 
-**[Download Rex 0.19.1 for Windows x64](https://github.com/nothoov/Rex/releases/download/v0.19.1/RexSetup-0.19.1-Windows-x64.exe)** · [Release notes and checksums](https://github.com/nothoov/Rex/releases/tag/v0.19.1) · [Report an issue](https://github.com/nothoov/Rex/issues)
+**[Download Rex 0.23.2 for Windows x64](https://github.com/nothoov/Rex/releases/download/v0.23.2/RexSetup-0.23.2-Windows-x64.exe)** · [Release notes and checksums](https://github.com/nothoov/Rex/releases/tag/v0.23.2) · [Report an issue](https://github.com/nothoov/Rex/issues)
 
 ![Rex new tab with the T. rex wallpaper, search field and Shields totals](images/new-tab.png)
 
-## New in 0.19.1
+## What's new since 0.19.1
 
-- **Queue tabs for later.** Type an address or search and press **Alt+Shift+Enter**. Rex adds the tab without requesting the page or starting a renderer for it. The page loads on first selection. Use **Alt+Enter** to open it immediately.
-- **Keep pins together.** Reopening a tab respects the current pinned group, even if you changed your pins while it was closed. Restoring an older session also repairs misplaced pins.
-- **Copy cleaner links.** Press **Ctrl+Shift+U** for the current page or right-click a link and choose **Copy clean link** when offered. Rex removes common campaign tags from the copy. Check for private details before sharing.
-- **Manage address suggestions.** Highlight a history entry with the arrow keys and press **Shift+Delete** to forget that visit. Bookmarks and open tabs stay in place.
-- **Keep video in the tab.** The Rex Video button is gone from the address bar. When an original-quality video has no playable audio, Rex can use a matching AAC track if the supported player provides one. The site's controls stay available. This does not provide lossless or Atmos passthrough.
+- **Bring your bookmarks and history.** Open `rex://import` or choose **Import** on New Tab. Select a detected browser profile or point Rex to a backup. You can review what to bring over and skip duplicates.
+- **Fill a login with Ctrl+Shift+L.** Optional **Quick fill** fills a single matching saved account on an HTTPS page. When more than one account matches, Rex lets you choose. You still submit the form yourself.
+- **Make New Tab yours.** Pin up to six bookmarks to Favorites. Use the gear to show or hide the wallpaper, clock, shortcuts and Shields statistics.
+- **See which tabs are running.** Press **Shift+Esc** to open Task manager, check memory across Rex processes, jump to a tab or mute it. Tabs can share a process.
+- **Keep pages open.** With **Keep tabs loaded** enabled, Rex can reclaim unused resources from hidden pages without automatically unloading the tabs. This release spreads cleanup across eligible sites and reduces repeated toolbar drawing.
+- **Review extension changes.** Rex names newly requested permissions when reviewing updates and supports more Manifest V3 extension pages, including file names with spaces or accented characters.
 
 ## Install or update
 
 ### First installation
 
-1. [Download the Windows installer](https://github.com/nothoov/Rex/releases/download/v0.19.1/RexSetup-0.19.1-Windows-x64.exe) and run **RexSetup-0.19.1-Windows-x64.exe**. The ZIP and JSON assets on GitHub are for the updater.
+1. [Download the Windows installer](https://github.com/nothoov/Rex/releases/download/v0.23.2/RexSetup-0.23.2-Windows-x64.exe) and run **RexSetup-0.23.2-Windows-x64.exe**. The ZIP and JSON assets on GitHub are for the updater.
 2. Choose **Typical** to install for your Windows account or **Custom** to choose the folder, shortcuts and web link registration. Use a fresh folder if you previously ran a portable copy.
 3. Choose **Set as default** in Rex to open Windows Settings and confirm your choice. If you dismissed the prompt, open **Settings → Get started**.
 
 Allow about 1 GiB of free disk space. Setup uses Windows `tar.exe` and downloads about 174 MiB from [Anomaly CEF](https://github.com/anomalyco/cef-builds/releases/tag/158.0.7%2Bg8900448%2Bchromium-158.0.8127.108) when the matching engine is missing. It checks both the archive and engine against their expected SHA-256 values.
 
-Installer SHA-256 for 0.19.1
+Installer SHA-256 for 0.23.2
 
 ```text
-89952d6de8cc8b1524ac22634b133760821522ad5bf803a913bce223ec5dc2ed
+d68daebd282e90fe703053f2b61927173b6ab371b6f491a3300903b69745b839
 ```
 
 ### Existing installations
 
-Rex checks GitHub daily while running when **Settings → About Rex → Automatic security updates** is enabled. It verifies the publisher signature and package hash before installation. To update sooner, choose **Check for updates → Check now** in the same section.
+Rex 0.14.0 and later check GitHub daily while running when **Settings → About Rex → Automatic security updates** is enabled. It verifies the publisher signature and package hash before installation. To update sooner, leave automatic updates on and choose **Check for updates → Check now** in the same section.
 
 When the update is ready, save your work and press **Ctrl+Q** to quit all Rex windows and the tray player. Wait for the update to finish, then reopen Rex and check the version in **About Rex**. Closing a window can leave the tray player running and delay installation.
 
 For versions older than 0.14.0, or to repair an installation, quit Rex and run Setup again. Back up important data before upgrading. Uninstalling through Windows Installed apps leaves your Rex profile in place.
+
+## Move from another browser
+
+1. Close the browser you want to import from, including any tray process. Open **Settings → Get started → Import from a browser**.
+2. Choose a profile from Brave, Chrome, Chromium, Edge, Firefox, Opera, Opera GX or Raven. To use a backup, choose the folder button and locate the old profile or its parent folder.
+3. Select bookmarks and browsing history. Use **Limit** to adjust the history limit up to 10,000 visits. Import appearance settings only if you want to change your current preferences.
+4. For passwords, use **Saved logins** and select a CSV or TSV export from the other browser. Check the preview before importing. These files can expose passwords in plain text. Remove the export when you're finished.
+
+Rex does not transfer active sign-in sessions. Enable **Quick fill** in **Settings → Autofill & passwords** if you want to fill a saved account without an extra prompt. A site can read the values once filled.
 
 ## Everyday browsing
 
 - **Rex Shields** shows blocked requests and lets you change ad, tracker and script blocking per site. Rex includes EasyList and EasyPrivacy.
 - **Settings → Performance** lets you keep tabs loaded, adjust the video buffer, change hardware acceleration and choose when the browser stays in the tray. The mini player can control playback while the main window is closed.
 - **Settings → Appearance** includes OLED black and toolbar options. Right-click the tab strip to enable the compact menu bar. Press **Alt** or **F10** to show it temporarily.
-- **Get started** lets you restore your session and scroll positions, choose a startup page or import bookmarks and saved logins from export files.
+- **Get started** lets you restore your session and scroll positions, choose a startup page and import browsing data.
 - **Switch to tab** appears in address suggestions when a regular, loaded tab matches your text. Select it to return to the existing page with its edits and scroll position intact.
 
 ![Rex settings with import, startup, default browser and backup options](images/settings.png)
@@ -58,6 +68,8 @@ For versions older than 0.14.0, or to repair an installation, quit Rex and run S
 | Search open, playing, pinned or recently closed tabs | **Ctrl+Shift+A** |
 | Switch to the previous or next tab | **Ctrl+Page Up** / **Ctrl+Page Down** |
 | Move the current tab within its group | **Ctrl+Shift+Page Up** / **Ctrl+Shift+Page Down** |
+| Inspect open tabs and memory | **Shift+Esc** |
+| Fill a saved login | **Ctrl+Shift+L** |
 | Reopen a closed tab | **Ctrl+Shift+T** |
 | Copy the current page link with known campaign tags removed | **Ctrl+Shift+U** |
 | Open bookmarks and rename a selected bookmark | **Ctrl+B**, then **F2** |
@@ -76,7 +88,7 @@ For an action that needs the current site, choose **Open with toolbar** on a reg
 
 ## Privacy and preview limits
 
-Rex 0.19.1 uses Chromium 158.0.8127.108 through CEF. The Windows installer and executables lack Authenticode signatures, so Windows may show an unknown publisher warning. Browser updates use a separate publisher signature.
+Rex 0.23.2 uses Chromium 158.0.8127.108 through CEF. The Windows installer and executables lack Authenticode signatures, so Windows may show an unknown publisher warning. Browser updates use a separate publisher signature.
 
 Rex supports a subset of Manifest V3. Some extensions and sign-ins may be unavailable. No commercial DRM module is bundled. Check **Settings → About Rex → Playback formats and DRM** for local capabilities. Keep a maintained fallback browser for sensitive accounts and services you depend on.
 
