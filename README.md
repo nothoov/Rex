@@ -2,37 +2,42 @@
 
 A compact Windows x64 browser with a native Rust interface and a bundled Chromium engine. Rex runs independently of other browsers and WebView2.
 
-**[Download Rex 0.23.3 for Windows x64](https://github.com/nothoov/Rex/releases/download/v0.23.3/RexSetup-0.23.3-Windows-x64.exe)** · [Release notes and checksums](https://github.com/nothoov/Rex/releases/tag/v0.23.3) · [Report an issue](https://github.com/nothoov/Rex/issues)
+**[Download Rex 0.23.10 for Windows x64](https://github.com/nothoov/Rex/releases/download/v0.23.10/RexSetup-0.23.10-Windows-x64.exe)** · [Release notes and checksums](https://github.com/nothoov/Rex/releases/tag/v0.23.10) · [Report an issue](https://github.com/nothoov/Rex/issues)
 
 ![Rex new tab with the T. rex wallpaper, search field and Shields totals](images/new-tab.png)
 
-## Window resizing in 0.23.3
+## What's new in 0.23.10
 
-Web pages now follow the window as you drag an edge or corner. This fixes the blank strips that could appear along the right and bottom edges until you released the mouse. Rex also clears the toolbar tooltip when resizing starts. The page stays open throughout the resize.
+**Downloads stay within reach.** Click the toolbar arrow to see recent files, sizes and progress. The red underline stays visible after a download finishes until you check the list. Show the file in its folder, open it or remove the history entry. Removing an entry keeps the file on disk. Press **Ctrl+J** for the full list.
 
-## Other changes since 0.19.1
+![Recent download history with actions for a completed ZIP](images/downloads.png)
 
-- **Bring your bookmarks and history.** Open `rex://import` or choose **Import** on New Tab. Select a detected browser profile or point Rex to a backup. You can review what to bring over and skip duplicates.
-- **Fill a login with Ctrl+Shift+L.** Optional **Quick fill** fills a single matching saved account on an HTTPS page. When more than one account matches, Rex lets you choose. You still submit the form yourself.
-- **Make New Tab yours.** Pin up to six bookmarks to Favorites. Use the gear to show or hide the wallpaper, clock, shortcuts and Shields statistics.
-- **See which tabs are running.** Press **Shift+Esc** to open Task manager, check memory across Rex processes, jump to a tab or mute it. Tabs can share a process.
-- **Keep pages open.** With **Keep tabs loaded** enabled, Rex can reclaim unused resources from hidden pages without automatically unloading the tabs. This release spreads cleanup across eligible sites and reduces repeated toolbar drawing.
-- **Review extension changes.** Rex names newly requested permissions when reviewing updates and supports more Manifest V3 extension pages, including file names with spaces or accented characters.
+Rex remembers up to 200 completed local downloads from regular tabs when history is enabled. It saves the file paths and sizes in your profile. Private downloads stay out of this saved list.
+
+**A more compact menu.** Bookmarks, History, Downloads and Extensions share the top row. Web pages get zoom and page tools. Settings, Send to tray and Quit stay within reach on shorter screens. The toolbar, tabs and Settings share Rex's charcoal and red palette. The new T. rex icon has ten sizes for Windows.
+
+![Rex menu on a web page](images/menu.png)
+
+**Favorites and bookmarks.** Choose **Favorites → Edit** to add, move, rename or remove shortcuts. Removing a favorite keeps the underlying bookmark. Rex saves site icons locally and can fill in missing ones when you visit imported bookmarks in a regular tab. Press **Ctrl+Shift+B** to show or hide the bookmarks bar.
+
+**Opening links from other apps.** Rex checks that the running window received the link. If a crash interrupts startup, Rex can open a safe new tab so you can recover your pages individually. The browser-managed FedCM sign-in prompt is disabled to avoid an engine crash. Use the site's own sign-in form or redirect when available.
+
+**YouTube playback.** Rex limits extra player processing during navigation and reloads. Shields shows when ad blocking is off for a site. If YouTube refuses playback, Rex leaves your sign-in and blocking settings alone. Some videos can still show a warning.
 
 ## Install or update
 
 ### First installation
 
-1. [Download the Windows installer](https://github.com/nothoov/Rex/releases/download/v0.23.3/RexSetup-0.23.3-Windows-x64.exe) and run **RexSetup-0.23.3-Windows-x64.exe**. The ZIP and JSON assets on GitHub are for the updater.
+1. [Download the Windows installer](https://github.com/nothoov/Rex/releases/download/v0.23.10/RexSetup-0.23.10-Windows-x64.exe) and run **RexSetup-0.23.10-Windows-x64.exe**. The ZIP and JSON assets on GitHub are for the updater.
 2. Choose **Typical** to install for your Windows account or **Custom** to choose the folder, shortcuts and web link registration. Use a fresh folder if you previously ran a portable copy.
 3. Choose **Set as default** in Rex to open Windows Settings and confirm your choice. If you dismissed the prompt, open **Settings → Get started**.
 
 Allow about 1 GiB of free disk space. Setup uses Windows `tar.exe` and downloads about 174 MiB from [Anomaly CEF](https://github.com/anomalyco/cef-builds/releases/tag/158.0.7%2Bg8900448%2Bchromium-158.0.8127.108) when the matching engine is missing. It checks both the archive and engine against their expected SHA-256 values.
 
-Installer SHA-256 for 0.23.3
+Installer SHA-256 for 0.23.10
 
 ```text
-ce1fa7b4a2aa386c040e3f5f149015f165cb09257af72881f875bce36246d06e
+5d96ec7943eb11d5bd0f7a16c9de12eacb92a409cc6e34f9593de0954a0f10e5
 ```
 
 ### Existing installations
@@ -74,6 +79,8 @@ Rex does not transfer active sign-in sessions. Enable **Quick fill** in **Settin
 | Move the current tab within its group | **Ctrl+Shift+Page Up** / **Ctrl+Shift+Page Down** |
 | Inspect open tabs and memory | **Shift+Esc** |
 | Fill a saved login | **Ctrl+Shift+L** |
+| Open download history | **Ctrl+J** |
+| Toggle the bookmarks bar | **Ctrl+Shift+B** |
 | Reopen a closed tab | **Ctrl+Shift+T** |
 | Copy the current page link with known campaign tags removed | **Ctrl+Shift+U** |
 | Open bookmarks and rename a selected bookmark | **Ctrl+B**, then **F2** |
@@ -92,7 +99,7 @@ For an action that needs the current site, choose **Open with toolbar** on a reg
 
 ## Privacy and preview limits
 
-Rex 0.23.3 uses Chromium 158.0.8127.108 through CEF. The Windows installer and executables lack Authenticode signatures, so Windows may show an unknown publisher warning. Browser updates use a separate publisher signature.
+Rex 0.23.10 uses Chromium 158.0.8127.108 through CEF. The Windows installer and executables lack Authenticode signatures, so Windows may show an unknown publisher warning. Browser updates use a separate publisher signature.
 
 Rex supports a subset of Manifest V3. Some extensions and sign-ins may be unavailable. No commercial DRM module is bundled. Check **Settings → About Rex → Playback formats and DRM** for local capabilities. Keep a maintained fallback browser for sensitive accounts and services you depend on.
 
