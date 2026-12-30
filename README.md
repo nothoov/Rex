@@ -10,7 +10,7 @@ A compact Windows x64 browser with a native Rust interface and a bundled Chromiu
 
 **Raven-inspired interface typography.** Rex uses the bundled Inter typeface for native browser controls, menus, Settings, downloads, tooltips and dialogs. The charcoal and red Rex palette stays in place, and website fonts are unaffected. Inter is licensed under the SIL Open Font License 1.1; its license text ships with Rex.
 
-Installer SHA-256: $installerHash
+Installer SHA-256: c8ac11cf3201dedbd38406a7369ed64cb069cee76cd1722c1a6786ee9b413a73
 ## Earlier changes in 0.23.10
 
 **Downloads stay within reach.** Click the toolbar arrow to see recent files, sizes and progress. The red underline stays visible after a download finishes until you check the list. Show the file in its folder, open it or remove the history entry. Removing an entry keeps the file on disk. Press **Ctrl+J** for the full list.
